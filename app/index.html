@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Solar System</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="desktop">
+  <div id="wallpaper"><div class="sun"></div><div class="grid"></div></div>
+
+  <div class="icons">
+    <div class="icon" data-open="win-galaxy" tabindex="0"><i class="big-ico ico-galaxy"></i><span>Vault Solar System</span></div>
+    <div class="icon" data-action="home" tabindex="0"><i class="big-ico ico-doc"></i><span>Home.md</span></div>
+    <div class="icon" data-action="player" tabindex="0"><i class="big-ico ico-music"></i><span>Synth Player</span></div>
+    <div class="icon" data-action="stats" tabindex="0"><i class="big-ico ico-stats"></i><span>Task Manager</span></div>
+    <div class="icon" data-action="settings" tabindex="0"><i class="big-ico ico-settings"></i><span>Settings</span></div>
+    <div class="icon" data-open="win-about" tabindex="0"><i class="big-ico ico-txt"></i><span>readme.txt</span></div>
+  </div>
+
+  <!-- Main application window -->
+  <section class="window active" id="win-galaxy" data-task="Vault Solar System" data-ico="ico-galaxy">
+    <div class="title-bar">
+      <div class="title-bar-text"><i class="ico ico-galaxy"></i><span id="main-title">Vault Solar System</span></div>
+      <div class="title-bar-controls">
+        <button data-win="min" aria-label="Minimize"></button><button data-win="max" aria-label="Maximize"></button><button data-win="close" aria-label="Close"></button>
+      </div>
+    </div>
+    <nav class="menubar">
+      <div class="menu"><span><u>F</u>ile</span>
+        <div class="dropdown">
+          <div data-action="newnote">New note…<kbd>Ctrl+N</kbd></div>
+          <div data-action="rescan">Rescan vault<kbd>F5</kbd></div>
+          <div data-action="home">Open Home</div>
+          <div data-action="systems">Star systems…</div>
+          <hr>
+          <div data-action="regen">Regenerate solar system</div>
+          <div data-action="regenseed">Regenerate with seed…</div>
+          <div data-action="hidden">Hidden planets…</div>
+          <hr>
+          <div data-action="picture">Save picture…</div>
+          <hr>
+          <div data-action="properties">Properties<kbd>Alt+Enter</kbd></div>
+          <div data-action="settings">Settings…</div>
+          <hr>
+          <div data-action="shutdown">Shut down…</div>
+          <div data-action="exit">Exit</div>
+        </div>
+      </div>
+      <div class="menu"><span><u>E</u>dit</span>
+        <div class="dropdown">
+          <div data-action="find">Find…<kbd>Ctrl+F</kbd></div>
+          <div data-action="findnext">Find Next<kbd>F3</kbd></div>
+          <hr>
+          <div data-action="pathfinder">Path finder…</div>
+        </div>
+      </div>
+      <div class="menu"><span><u>V</u>iew</span>
+        <div class="dropdown">
+          <div data-toggle="spin" class="check on">Orbit motion<kbd>Space</kbd></div>
+          <div data-toggle="links" class="check on">Links</div>
+          <div data-toggle="labels" class="check on">Labels</div>
+          <div data-toggle="activity" class="check on">Activity heat</div>
+          <div data-toggle="rogues" class="check on">Unlinked notes as rogue comets</div>
+          <hr>
+          <div data-toggle="comets" class="check on">Shooting stars</div>
+          <div data-toggle="grid" class="check on">Neon terrain</div>
+          <div data-toggle="landmarks" class="check on">Columns &amp; palms</div>
+          <div data-toggle="scanlines" class="check on">CRT scanlines</div>
+          <div data-floor="grid" class="check radio">Floor: neon grid</div>
+          <div data-floor="ocean" class="check radio">Floor: mirror ocean</div>
+          <hr>
+          <div data-action="timeline" class="check">Timeline</div>
+          <div data-action="ship" class="check">Spaceship mode</div>
+          <hr>
+          <div data-scheme="vaporwave" class="check radio">Scheme: Vaporwave</div>
+          <div data-scheme="outrun" class="check radio">Scheme: Outrun</div>
+          <div data-scheme="miami" class="check radio">Scheme: Miami</div>
+          <div data-scheme="midnight" class="check radio">Scheme: Midnight</div>
+          <div data-scheme="mono" class="check radio">Scheme: Monochrome CRT</div>
+          <hr>
+          <div data-action="reset">Reset view<kbd>R</kbd></div>
+          <div data-action="screensaver">Start screen saver</div>
+        </div>
+      </div>
+      <div class="menu"><span><u>G</u>o</span><div class="dropdown" id="go-menu"></div></div>
+      <div class="menu"><span><u>T</u>ools</span>
+        <div class="dropdown">
+          <div data-action="stats">Vault Task Manager</div>
+          <div data-action="pathfinder">Path finder…</div>
+          <div data-action="timeline">Timeline</div>
+          <div data-action="ship">Spaceship mode</div>
+          <div data-action="player">Synth Player</div>
+          <hr>
+          <div data-perf="auto" class="check radio">Performance: automatic (on battery)</div>
+          <div data-perf="on" class="check radio">Performance mode: on</div>
+          <div data-perf="off" class="check radio">Performance mode: off</div>
+        </div>
+      </div>
+      <div class="menu"><span><u>H</u>elp</span>
+        <div class="dropdown"><div data-open="win-keys">Keyboard shortcuts</div><div data-open="win-about">About Vault Solar System…</div></div>
+      </div>
+    </nav>
+    <div class="toolbar">
+      <button class="tb" data-toggle="spin" title="Orbit motion (Space)"><i class="tbi tbi-orbit"></i>Orbit</button>
+      <button class="tb" data-toggle="links" title="Links"><i class="tbi tbi-links"></i>Links</button>
+      <button class="tb" data-toggle="labels" title="Planet labels"><i class="tbi tbi-labels"></i>Labels</button>
+      <button class="tb" data-toggle="activity" title="Activity heat"><i class="tbi tbi-activity"></i>Activity</button>
+      <button class="tb" data-toggle="comets" title="Shooting stars"><i class="tbi tbi-comets"></i>Comets</button>
+      <button class="tb" data-toggle="grid" title="Neon terrain"><i class="tbi tbi-terrain"></i>Terrain</button>
+      <span class="sep"></span>
+      <button class="tb" data-action="reset" title="Reset view (R)"><i class="tbi tbi-reset"></i>Reset</button>
+      <button class="tb" data-action="regen" title="Regenerate: new planet looks from a random seed (right-click for a seed of your own)"><i class="tbi tbi-regen"></i>Regenerate</button>
+      <span class="sep"></span>
+      <button class="tb" data-action="timeline" title="Timeline: replay how the vault grew"><i class="tbi tbi-timeline"></i>Timeline</button>
+      <button class="tb" data-action="pathfinder" title="Path finder: shortest chain of links"><i class="tbi tbi-path"></i>Path</button>
+      <button class="tb" data-action="ship" title="Spaceship mode (WASD)"><i class="tbi tbi-ship"></i>Ship</button>
+      <span class="sep"></span>
+      <label class="find">Find:
+        <span class="find-box"><input id="search" class="field" autocomplete="off" spellcheck="false" placeholder="note name…"><span id="results" class="listbox"></span></span>
+      </label>
+      <label class="find">Tag:
+        <span class="select-wrap field"><select id="tag-filter"><option value="">(all notes)</option></select></span>
+      </label>
+    </div>
+    <div class="win-body">
+      <div class="sidebar field">
+        <ul class="tree" id="tree"></ul>
+      </div>
+      <div id="viewport" class="field">
+        <canvas id="scene"></canvas>
+        <div id="labels"></div>
+        <div id="hover-label" class="tooltip"></div>
+        <div class="crt"></div>
+        <div id="saver-title">V A U L T &nbsp; S O L A R &nbsp; S Y S T E M</div>
+        <div id="system-labels"></div>
+        <div id="timeline" class="raised hidden">
+          <button class="btn tl-btn" id="tl-start" title="Back to the start"><i class="tl-ico start"></i></button>
+          <button class="btn tl-btn" id="tl-play" title="Play"><i class="tl-ico play"></i></button>
+          <button class="btn tl-btn" id="tl-end" title="Jump to today"><i class="tl-ico end"></i></button>
+          <div class="tl-track"><div id="tl-hist"></div><input type="range" id="tl-slider" min="0" max="1000" value="0"></div>
+          <div class="tl-info"><b id="tl-date"></b><small id="tl-count"></small></div>
+          <label class="tl-speed">Speed <span class="select-wrap field"><select id="tl-speed"><option value="60">Slow</option><option value="30" selected>Normal</option><option value="12">Fast</option></select></span></label>
+          <button class="btn tl-btn" id="tl-close" title="Close the timeline">✕</button>
+        </div>
+        <div id="ship-hud" class="hidden">
+          <div class="hud-top"><b>SPACESHIP</b><span id="hud-speed">0 km/s</span></div>
+          <div id="hud-near"></div>
+          <div class="hud-keys">W/S thrust · A/D turn · Space/Shift up/down · Ctrl boost · drag to look · E dock · Esc leave</div>
+        </div>
+        <div id="warp" class="hidden"><div class="streaks"></div></div>
+        <div id="loading">A L I G N I N G &nbsp; P L A N E T S <span class="blink">_</span></div>
+      </div>
+    </div>
+    <footer class="statusbar">
+      <div class="status-field" id="status-main">Ready</div>
+      <div class="status-field" id="status-counts"></div>
+    </footer>
+  </section>
+
+  <!-- Note viewer -->
+  <section class="window hidden" id="win-note" data-task="Notepad" data-ico="ico-txt">
+    <div class="title-bar">
+      <div class="title-bar-text"><i class="ico ico-txt"></i><span id="note-title">Untitled - Notepad</span></div>
+      <div class="title-bar-controls">
+        <button data-win="min" aria-label="Minimize"></button><button data-win="max" aria-label="Maximize"></button><button data-win="close" aria-label="Close"></button>
+      </div>
+    </div>
+    <nav class="menubar">
+      <div class="menu"><span><u>F</u>ile</span>
+        <div class="dropdown">
+          <div data-action="newnote">New note…<kbd>Ctrl+N</kbd></div>
+          <div data-action="save">Save<kbd>Ctrl+S</kbd></div>
+          <hr>
+          <div data-action="edit">Open in default editor</div>
+          <div data-action="reveal">Show in Explorer</div>
+          <div data-action="obsidian" id="menu-obsidian">Open in Obsidian</div>
+          <hr>
+          <div data-action="copypath">Copy path</div>
+          <div data-action="noteprops">Properties</div>
+          <hr>
+          <div data-win-close="win-note">Close</div>
+        </div>
+      </div>
+      <div class="menu"><span><u>E</u>dit</span><div class="dropdown"><div data-action="edittoggle" id="menu-edit-toggle">Edit note</div><div data-action="edit">Edit in default editor…</div><hr><div data-action="find">Find…</div><div data-action="pathfinder">Path finder…</div></div></div>
+      <div class="menu"><span><u>H</u>elp</span><div class="dropdown"><div data-open="win-about">About…</div></div></div>
+    </nav>
+    <div class="note-body">
+      <div id="note-text" class="field md"></div>
+      <textarea id="note-edit" class="field hidden" spellcheck="false"></textarea>
+      <fieldset class="connected"><legend>Connected notes</legend><ul id="note-links" class="listbox static"></ul></fieldset>
+    </div>
+    <footer class="statusbar"><div class="status-field" id="note-path"></div><div class="status-field" id="note-meta"></div></footer>
+  </section>
+
+  <!-- Properties -->
+  <section class="window dialog hidden" id="win-props" data-task="Properties">
+    <div class="title-bar">
+      <div class="title-bar-text"><span id="props-title">Properties</span></div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="tabs"><span class="tab on">General</span></div>
+    <div class="tab-panel" id="props-body"></div>
+    <div class="dlg-buttons pad"><button class="btn" data-win-close="win-props">OK</button></div>
+  </section>
+
+  <!-- Find -->
+  <section class="window dialog hidden" id="win-find" data-task="Find">
+    <div class="title-bar">
+      <div class="title-bar-text">Find</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="find-dlg">
+      <div class="find-row">
+        <label for="find-q"><u>F</u>ind what:</label>
+        <input id="find-q" class="field" autocomplete="off" spellcheck="false">
+        <button class="btn" id="find-next">Find Next</button>
+      </div>
+      <div class="find-row">
+        <label class="chk"><input type="checkbox" id="find-case"><span>Match <u>c</u>ase</span></label>
+        <label class="chk"><input type="checkbox" id="find-content" checked> Search inside notes</label>
+        <button class="btn" data-win-close="win-find">Cancel</button>
+      </div>
+      <ul id="find-results" class="listbox static"></ul>
+      <div class="find-status" id="find-status">Type something and press Find Next.</div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="window dialog hidden" id="win-settings" data-task="Settings">
+    <div class="title-bar">
+      <div class="title-bar-text">Vault Solar System Properties</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="tabs" id="settings-tabs">
+      <span class="tab on" data-tab="t-general">General</span>
+      <span class="tab" data-tab="t-system">Solar System</span>
+      <span class="tab" data-tab="t-effects">Effects</span>
+      <span class="tab" data-tab="t-saver">Screen Saver</span>
+      <span class="tab" data-tab="t-sound">Sound</span>
+      <span class="tab" data-tab="t-look">Appearance</span>
+    </div>
+    <div class="tab-panel" id="t-general">
+      <div class="monitor"><div class="monitor-screen"><div class="mini-sun"></div><div class="mini-grid"></div></div><div class="monitor-base"></div></div>
+      <fieldset><legend>Vault folder</legend>
+        <input id="set-vault" class="field wide" spellcheck="false">
+        <p class="hint">The Obsidian vault to show. Notes in every normal folder are included.</p>
+      </fieldset>
+    </div>
+    <div class="tab-panel hidden" id="t-system">
+      <fieldset><legend>Moons &amp; asteroids</legend>
+        <label class="row">Moons per planet: <input id="set-moonmax" type="number" min="1" max="30" class="field num"></label>
+        <label class="row">Asteroid belt when a folder has at least <input id="set-beltmin" type="number" min="2" max="500" class="field num"> notes</label>
+      </fieldset>
+      <fieldset><legend>Motion</legend>
+        <label class="row">Orbit speed: <input id="set-speed" type="range" min="0" max="4" step="0.1"> <span id="set-speed-v"></span></label>
+        <label class="chk"><input type="checkbox" id="set-activity"> Activity heat (recently edited notes glow, stale ones fade to grey)</label>
+      </fieldset>
+    </div>
+    <div class="tab-panel hidden" id="t-effects">
+      <fieldset><legend>Glow</legend>
+        <label class="row">Bloom: <input id="set-bloom" type="range" min="0" max="2" step="0.05"> <span id="set-bloom-v"></span></label>
+        <label class="chk"><input type="checkbox" id="set-scanlines"> CRT scanlines</label>
+      </fieldset>
+      <fieldset><legend>Scenery</legend>
+        <label class="chk"><input type="radio" name="floor" value="grid" id="set-floor-grid"> Neon grid floor</label>
+        <label class="chk"><input type="radio" name="floor" value="ocean" id="set-floor-ocean"> Mirror ocean floor</label>
+        <label class="chk"><input type="checkbox" id="set-grid"> Neon terrain &amp; mountains</label>
+        <label class="chk"><input type="checkbox" id="set-landmarks"> Greek columns &amp; palm trees</label>
+        <label class="chk"><input type="checkbox" id="set-comets"> Shooting stars</label>
+      </fieldset>
+    </div>
+    <div class="tab-panel hidden" id="t-saver">
+      <div class="monitor"><div class="monitor-screen saver-preview"><span>V A U L T</span></div><div class="monitor-base"></div></div>
+      <fieldset><legend>Screen saver</legend>
+        <label class="chk"><input type="checkbox" id="set-saver"> Fly through the solar system when idle</label>
+        <label class="row">Wait: <input id="set-saver-min" type="number" min="1" max="120" class="field num"> minutes</label>
+        <button class="btn" data-action="screensaver">Preview</button>
+      </fieldset>
+    </div>
+    <div class="tab-panel hidden" id="t-sound">
+      <fieldset><legend>Sound</legend>
+        <label class="chk"><input type="checkbox" id="set-sound"> Interface sounds (startup chime, clicks)</label>
+        <label class="chk"><input type="checkbox" id="set-ambient"> Ambient synthwave music</label>
+        <label class="chk"><input type="checkbox" id="set-pitch"> Pitch follows distance from the sun (lower near it, higher far away)</label>
+        <label class="row">Volume: <input id="set-volume" type="range" min="0" max="1" step="0.05"></label>
+        <button class="btn" id="set-sound-test">Test</button>
+      </fieldset>
+    </div>
+    <div class="tab-panel hidden" id="t-look">
+      <fieldset><legend>Colour scheme</legend>
+        <label class="row">Scheme: <span class="select-wrap field"><select id="set-scheme"><option value="vaporwave">Vaporwave</option><option value="outrun">Outrun (orange &amp; teal)</option><option value="miami">Miami (pink &amp; aqua)</option><option value="midnight">Midnight (deep blue)</option><option value="mono">Monochrome CRT</option></select></span></label>
+        <p class="hint">Recolours the solar system and these windows.</p>
+      </fieldset>
+      <fieldset><legend>Performance mode</legend>
+        <label class="row">Mode: <span class="select-wrap field"><select id="set-perf"><option value="auto">Automatic: on when running on battery</option><option value="on">Always on</option><option value="off">Off</option></select></span></label>
+        <p class="hint">Saves power: 30 frames a second, lower glow resolution, grid floor instead of the mirror ocean. <span id="set-battery"></span></p>
+      </fieldset>
+    </div>
+    <div class="dlg-buttons pad">
+      <button class="btn" id="set-ok">OK</button><button class="btn" data-win-close="win-settings">Cancel</button><button class="btn" id="set-apply">Apply</button>
+    </div>
+  </section>
+
+  <!-- Error / message box -->
+  <section class="window dialog hidden" id="win-msg" data-task="Message">
+    <div class="title-bar">
+      <div class="title-bar-text" id="msg-title">Vault Solar System</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="msg-body"><i class="msg-icon" id="msg-icon"></i><p id="msg-text"></p></div>
+    <div class="dlg-buttons center"><button class="btn" data-win-close="win-msg" id="msg-ok">OK</button></div>
+  </section>
+
+  <!-- Path finder -->
+  <section class="window dialog hidden" id="win-path" data-task="Path finder">
+    <div class="title-bar">
+      <div class="title-bar-text">Path Finder</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="path-dlg">
+      <div class="find-row"><label for="path-from">From:</label><span class="find-box"><input id="path-from" class="field" autocomplete="off" spellcheck="false" placeholder="note name…"><span id="path-from-list" class="listbox"></span></span>
+        <button class="btn" id="path-swap" title="Swap">⇅</button></div>
+      <div class="find-row"><label for="path-to">To:</label><span class="find-box"><input id="path-to" class="field" autocomplete="off" spellcheck="false" placeholder="note name…"><span id="path-to-list" class="listbox"></span></span>
+        <button class="btn" id="path-go">Find path</button></div>
+      <div class="find-row"><label class="chk"><input type="checkbox" id="path-avoid" checked> Avoid index notes (they link to everything)</label><button class="btn" id="path-clear">Clear</button></div>
+      <ol id="path-list" class="listbox static"></ol>
+      <div class="find-status" id="path-status">Pick two notes to find the shortest chain of links between them.</div>
+    </div>
+  </section>
+
+  <!-- Vault Task Manager -->
+  <section class="window hidden" id="win-stats" data-task="Vault Task Manager" data-ico="ico-stats">
+    <div class="title-bar">
+      <div class="title-bar-text"><i class="ico ico-stats"></i><span>Vault Task Manager</span></div>
+      <div class="title-bar-controls"><button data-win="min" aria-label="Minimize"></button><button data-win="max" aria-label="Maximize"></button><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="tabs">
+      <span class="tab on" data-st="notes">Notes</span><span class="tab" data-st="unlinked">Unlinked</span><span class="tab" data-st="broken">Broken links</span><span class="tab" data-st="planets">Planets</span><span class="tab" data-st="perf">Performance</span>
+    </div>
+    <div class="st-body">
+      <div class="st-panel field" id="stp-notes"><table class="listview" id="st-notes"></table></div>
+      <div class="st-panel field hidden" id="stp-unlinked"><table class="listview" id="st-unlinked"></table></div>
+      <div class="st-panel field hidden" id="stp-broken"><table class="listview" id="st-broken"></table></div>
+      <div class="st-panel field hidden" id="stp-planets"><table class="listview" id="st-planets"></table></div>
+      <div class="st-panel hidden" id="stp-perf">
+        <fieldset><legend>Notes created per week (last 6 months)</legend><canvas id="st-growth" class="tm-graph"></canvas><div class="tm-v" id="st-growth-v"></div></fieldset>
+        <fieldset><legend>Frame rate (last minute)</legend><canvas id="st-fps" class="tm-graph"></canvas><div class="tm-v" id="st-fps-v"></div></fieldset>
+        <fieldset><legend>Totals</legend><table class="tm-counters" id="st-counters"></table></fieldset>
+      </div>
+      <p class="hint">Double-click a row to fly there. Click a column heading to sort.</p>
+    </div>
+    <footer class="statusbar" id="st-status"></footer>
+  </section>
+
+  <!-- Synth Player -->
+  <section class="window hidden" id="win-player" data-task="Synth Player" data-ico="ico-music">
+    <div class="title-bar">
+      <div class="title-bar-text"><i class="ico ico-music"></i><span>Synth Player</span></div>
+      <div class="title-bar-controls"><button data-win="min" aria-label="Minimize"></button><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="pl-body">
+      <div class="pl-lcd field">
+        <div class="pl-row"><span id="pl-title"></span><span id="pl-time">0:00</span></div>
+        <canvas id="pl-spectrum"></canvas>
+      </div>
+      <div class="pl-controls">
+        <button class="btn pl-btn" id="pl-prev" title="Previous"><i class="tl-ico start"></i></button>
+        <button class="btn pl-btn" id="pl-play" title="Play"><i class="tl-ico play"></i></button>
+        <button class="btn pl-btn" id="pl-pause" title="Pause"><i class="tl-ico pause"></i></button>
+        <button class="btn pl-btn" id="pl-stop" title="Stop"><i class="tl-ico stop"></i></button>
+        <button class="btn pl-btn" id="pl-next" title="Next"><i class="tl-ico end"></i></button>
+        <label class="pl-vol">Vol <input type="range" id="pl-vol" min="0" max="1" step="0.05"></label>
+      </div>
+      <ul id="pl-list" class="listbox static"></ul>
+      <p class="hint">Original procedural synthwave. The Home sun pulses with the bass.</p>
+    </div>
+  </section>
+
+  <!-- Save picture -->
+  <section class="window dialog hidden" id="win-picture" data-task="Save picture">
+    <div class="title-bar">
+      <div class="title-bar-text">Save Picture</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="pad">
+      <fieldset><legend>Size</legend>
+        <label class="chk"><input type="radio" name="pic-size" value="x2" checked> Window size, doubled (sharp)</label>
+        <label class="chk"><input type="radio" name="pic-size" value="1920x1080"> 1920 × 1080 (Full HD)</label>
+        <label class="chk"><input type="radio" name="pic-size" value="2560x1440"> 2560 × 1440</label>
+        <label class="chk"><input type="radio" name="pic-size" value="3840x2160"> 3840 × 2160 (4K)</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="pic-clean" checked> Leave out link lines</label>
+      <p class="hint">Saved as PNG in Pictures\Vault Solar System. Windows, labels and the taskbar are never included.</p>
+    </div>
+    <div class="dlg-buttons pad"><button class="btn" id="pic-save">Save</button><button class="btn" data-win-close="win-picture">Cancel</button></div>
+  </section>
+
+  <!-- Star systems -->
+  <section class="window dialog hidden" id="win-systems" data-task="Star systems">
+    <div class="title-bar">
+      <div class="title-bar-text">Star Systems</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="pad">
+      <p>Every vault is its own star system. The others shine in your sky; click one to travel there.</p>
+      <div class="field sys-box"><table class="listview"><thead><tr><th>Vault</th><th>Notes</th><th>Folder</th></tr></thead><tbody id="sys-list"></tbody></table></div>
+    </div>
+    <div class="dlg-buttons pad"><button class="btn" id="sys-travel">Travel</button><button class="btn" id="sys-add">Add vault…</button><button class="btn" id="sys-remove">Remove</button><button class="btn" data-win-close="win-systems">Close</button></div>
+  </section>
+
+  <!-- Keyboard shortcuts -->
+  <section class="window dialog hidden" id="win-keys" data-task="Keyboard shortcuts">
+    <div class="title-bar">
+      <div class="title-bar-text">Keyboard Shortcuts</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="pad keys-grid">
+      <fieldset><legend>Getting around</legend><table>
+        <tr><td>← →</td><td>Previous / next planet, or moon inside a planet</td></tr>
+        <tr><td>↓ / ↑</td><td>Into a planet / back out (to the sun)</td></tr>
+        <tr><td>Tab, Shift+Tab</td><td>Step through every body in order</td></tr>
+        <tr><td>Enter</td><td>Open the note (on a planet: go to its first moon)</td></tr>
+        <tr><td>Home</td><td>The Home sun</td></tr>
+        <tr><td>R · Space</td><td>Reset view · pause orbits</td></tr>
+      </table></fieldset>
+      <fieldset><legend>Notes</legend><table>
+        <tr><td>F2</td><td>Edit the open note in Notepad</td></tr>
+        <tr><td>Ctrl+S</td><td>Save</td></tr>
+        <tr><td>Ctrl+N</td><td>New note in the current planet</td></tr>
+        <tr><td>/ · Ctrl+F · F3</td><td>Quick find · Find · Find next</td></tr>
+        <tr><td>F5 · Alt+Enter</td><td>Rescan · Properties</td></tr>
+      </table></fieldset>
+      <fieldset><legend>Spaceship</legend><table>
+        <tr><td>W/S · A/D</td><td>Thrust · turn</td></tr>
+        <tr><td>Space / Shift</td><td>Rise / sink · Ctrl boosts</td></tr>
+        <tr><td>E · Esc</td><td>Dock at the nearest moon · leave the ship</td></tr>
+      </table></fieldset>
+    </div>
+    <div class="dlg-buttons pad"><button class="btn" data-win-close="win-keys">OK</button></div>
+  </section>
+
+  <!-- Question box (prompts + confirmations) -->
+  <section class="window dialog hidden" id="win-ask" data-task="Question">
+    <div class="title-bar">
+      <div class="title-bar-text" id="ask-title">Vault Solar System</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="msg-body"><i class="msg-icon" id="ask-icon"></i><div class="ask-main"><p id="ask-text"></p><input id="ask-input" class="field wide hidden" spellcheck="false" autocomplete="off"></div></div>
+    <div class="dlg-buttons center" id="ask-buttons"></div>
+  </section>
+
+  <!-- About dialog -->
+  <section class="window dialog hidden" id="win-about" data-task="About" data-ico="ico-txt">
+    <div class="title-bar">
+      <div class="title-bar-text">About Vault Solar System</div>
+      <div class="title-bar-controls"><button data-win="close" aria-label="Close"></button></div>
+    </div>
+    <div class="about">
+      <div class="about-art"><div class="mini-sun"></div><div class="mini-grid"></div></div>
+      <div>
+        <h2>V A U L T &nbsp; S O L A R &nbsp; S Y S T E M</h2>
+        <p>Version 99 · ｓｐａｃｅ　ｅｄｉｔｉｏｎ</p>
+        <p>Every folder is a planet circling your Home sun. Its notes are moons, and when a folder gets crowded the extras become an asteroid belt. Notes with no links drift as rogue comets. Recently edited notes glow; forgotten ones fade.</p>
+        <p class="tips"><b>Drag</b> orbit · <b>Scroll</b> zoom · <b>Click</b> open · <b>Right-click</b> menu<br><b>Space</b> orbit · <b>R</b> reset · <b>/</b> quick find · <b>Ctrl+F</b> find · <b>F5</b> rescan<br><b>F2</b> edit · <b>Ctrl+N</b> new note · <b>←→↓↑ Tab Enter</b> navigate · <b>Help › Keyboard shortcuts</b></p>
+        <div class="dlg-buttons"><button class="btn" data-win-close="win-about">OK</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="taskbar">
+  <button id="start" class="btn"><i class="start-logo"></i><b>Start</b></button>
+  <div id="tasks"></div>
+  <div id="tray" class="field">
+    <i class="tray-btn ico-leaf hidden" id="tray-perf" title=""></i>
+    <i class="tray-btn ico-music" id="tray-music" title="Synth Player" data-action="player"></i>
+    <i class="tray-btn ico-speaker" id="tray-sound" title="Volume"></i>
+    <i class="ico ico-galaxy small" title="Vault Solar System"></i>
+    <span id="clock"></span>
+  </div>
+</div>
+<div id="volume-pop" class="raised hidden">
+  <div class="vol-title">Volume</div>
+  <input type="range" id="pop-volume" min="0" max="1" step="0.05" orient="vertical">
+  <label class="chk"><input type="checkbox" id="pop-ambient"> Music</label>
+  <label class="chk"><input type="checkbox" id="pop-mute"> Mute</label>
+</div>
+<div id="balloon" class="hidden"><b id="balloon-title"></b><span id="balloon-text"></span></div>
+<div id="ctxmenu" class="dropdown"></div>
+
+<div id="startmenu" class="hidden">
+  <div class="start-banner"><span>Vault<b>98</b></span></div>
+  <ul>
+    <li data-open="win-galaxy"><i class="big-ico ico-galaxy"></i>Vault Solar System</li>
+    <li data-action="home"><i class="big-ico ico-sun"></i>Home sun</li>
+    <li data-action="find"><i class="big-ico ico-find"></i>Find…</li>
+    <li data-action="stats"><i class="big-ico ico-stats"></i>Vault Task Manager</li>
+    <li data-action="player"><i class="big-ico ico-music"></i>Synth Player</li>
+    <li data-action="systems"><i class="big-ico ico-star"></i>Star systems</li>
+    <li data-action="settings"><i class="big-ico ico-settings"></i>Settings</li>
+    <li data-action="screensaver"><i class="big-ico ico-monitor"></i>Screen saver</li>
+    <li data-action="rescan"><i class="big-ico ico-folder"></i>Rescan vault</li>
+    <li data-open="win-about"><i class="big-ico ico-txt"></i>About</li>
+    <hr>
+    <li data-action="shutdown"><i class="big-ico ico-power"></i>Shut Down…</li>
+  </ul>
+</div>
+
+<div id="shutdown" class="hidden"><p>It's now safe to turn off<br>your computer.</p><small>click anywhere to boot again</small></div>
+
+<script type="module" src="ui.js"></script>
+<script type="module" src="galaxy.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Vault Solar System tab: the app fills the whole tab */
+.workspace-leaf-content[data-type="vault-solar-system"] .view-content.vss-view {
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background: #1a0b2e;
+}
+.vss-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.vss-status {
+  margin: 2em;
+  color: #ff71ce;
+  font-family: var(--font-monospace);
+}

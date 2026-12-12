@@ -1,0 +1,10 @@
+{
+  "id": "vault-solar-system",
+  "name": "Vault Solar System",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "See your vault as a vaporwave 3D solar system: folders become planets, notes become moons and asteroid belts, and links glow between them.",
+  "author": "Granny90210",
+  "authorUrl": "https://github.com/Granny90210",
+  "isDesktopOnly": true
+}
